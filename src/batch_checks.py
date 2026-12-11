@@ -108,23 +108,122 @@ def rule_points(box, ctx):
 
 # ---- Lot rules. Each returns {"flag", "type", "evidence"}. ----
 
+def _median_or_none(values):
+    return round(statistics.median(values), 3) if values else None
+
+
 def batch_rule_base(lot, ctx):
-    """Example: median box base per class against REF_BASE. Threshold 0.25 m is a placeholder."""
+    """Median box base per class against REF_BASE and local ground_z (<30 m)."""
     evidence, flag = {}, False
     for cls, ref in REF_BASE.items():
-        values = [base(b) for b in lot if b["label"] == cls]
-        if len(values) < 5:
+        group = [b for b in lot if b["label"] == cls]
+        if len(group) < 5:
             continue
+        values = [base(b) for b in group]
         median = round(statistics.median(values), 3)
-        evidence[f"median_base_{cls.lower()}"] = median
-        evidence[f"n_{cls.lower()}"] = len(values)
-        if abs(median - ref) > 0.25:
+        gaps = [base(b) - gz for b in group
+                if math.hypot(b["x"], b["y"]) < 30.0 and (gz := ctx.ground_z(b)) is not None]
+        med_gap = _median_or_none(gaps)
+        e2_rate = round(sum("E2" in rule_base(b, ctx) for b in group) / len(group), 3)
+        key = cls.lower()
+        evidence[f"median_base_{key}"] = median
+        evidence[f"n_{key}"] = len(values)
+        evidence[f"e2_rate_{key}"] = e2_rate
+        if med_gap is not None:
+            evidence[f"median_ground_gap_{key}"] = med_gap
+            evidence[f"n_ground_{key}"] = len(gaps)
+        ref_bad = abs(median - ref) > 0.25
+        gap_bad = med_gap is not None and abs(med_gap) > 0.25
+        if ref_bad and (med_gap is None or gap_bad):
             flag = True
-            evidence[f"ref_{cls.lower()}"] = ref
+            evidence[f"ref_{key}"] = ref
     return {"flag": flag, "type": "L-Z" if flag else "L-NONE", "evidence": evidence}
 
 
-# Add batch_rule_* for the other lot-level types you planned (L-YAW, L-SIZE, L-XY, ...).
+def batch_rule_size(lot, ctx):
+    """Median (l, w, h) and Table 4.3 in-range rate per class."""
+    evidence, flag = {}, False
+    for cls, bounds in SIZES.items():
+        group = [b for b in lot if b["label"] == cls]
+        if len(group) < 5:
+            continue
+        key = cls.lower()
+        meds = tuple(round(statistics.median(b[k] for b in group), 3) for k in "lwh")
+        inside = sum(all(low <= b[k] <= high for k, (low, high) in zip("lwh", bounds)) for b in group)
+        rate = round(inside / len(group), 3)
+        e3_rate = round(sum("E3" in rule_size(b, ctx) for b in group) / len(group), 3)
+        evidence[f"n_{key}"] = len(group)
+        evidence[f"median_lwh_{key}"] = list(meds)
+        evidence[f"in_table_4_3_{key}"] = rate
+        evidence[f"e3_rate_{key}"] = e3_rate
+        out_of_bounds = any(not (low <= val <= high) for val, (low, high) in zip(meds, bounds))
+        if len(group) >= 15 and (out_of_bounds or rate < 0.25):
+            flag = True
+    return {"flag": flag, "type": "L-SIZE" if flag else "L-NONE", "evidence": evidence}
+
+
+def batch_rule_xy(lot, ctx):
+    """Directional median (dx, dy) between box center and interior LiDAR points (<30 m, >=20 pts)."""
+    evidence, flag = {}, False
+    for cls in SIZES:
+        all_cls = [b for b in lot if b["label"] == cls]
+        if len(all_cls) < 5:
+            continue
+        key = cls.lower()
+        evidence[f"e6_rate_{key}"] = round(sum("E6" in rule_points(b, ctx) for b in all_cls) / len(all_cls), 3)
+        dxs, dys = [], []
+        for b in all_cls:
+            if math.hypot(b["x"], b["y"]) >= 30.0:
+                continue
+            pts = ctx.points_in(b)
+            if len(pts) < 20:
+                continue
+            dxs.append(b["x"] - float(np.mean(pts[:, 0])))
+            dys.append(b["y"] - float(np.mean(pts[:, 1])))
+        if len(dxs) < 5:
+            continue
+        mdx = round(statistics.median(dxs), 3)
+        mdy = round(statistics.median(dys), 3)
+        shift = round(math.hypot(mdx, mdy), 3)
+        evidence[f"n_xy_{key}"] = len(dxs)
+        evidence[f"median_dx_dy_{key}"] = [mdx, mdy]
+        evidence[f"shift_xy_{key}"] = shift
+        if shift > 0.25:
+            flag = True
+    return {"flag": flag, "type": "L-XY" if flag else "L-NONE", "evidence": evidence}
+
+
+def batch_rule_yaw(lot, ctx):
+    """Cyclist opposite-yaw (>135 deg) rate vs nearest Car within 8 m, and length < width rate."""
+    evidence, flag = {}, False
+    pairs, opposite = 0, 0
+    for b in lot:
+        if b["label"] != "Cyclist":
+            continue
+        cars = [o for o in ctx.neighbors(b, 8.0) if o["label"] == "Car"]
+        if not cars:
+            continue
+        nearest = min(cars, key=lambda c: math.hypot(c["x"] - b["x"], c["y"] - b["y"]))
+        diff = abs((b["yaw"] - nearest["yaw"] + math.pi) % math.tau - math.pi)
+        pairs += 1
+        if math.degrees(diff) > 135.0:
+            opposite += 1
+    if pairs >= 5:
+        rate = round(opposite / pairs, 3)
+        evidence["cyclist_car_pairs_8m"] = pairs
+        evidence["cyclist_opposite_yaw_rate"] = rate
+        if rate > 0.25:
+            flag = True
+    for cls in ("Car", "Truck", "Bus", "Cyclist"):
+        group = [b for b in lot if b["label"] == cls]
+        if len(group) < 5:
+            continue
+        ltw = round(sum(b["l"] < b["w"] for b in group) / len(group), 3)
+        if ltw > 0:
+            evidence[f"l_lt_w_rate_{cls.lower()}"] = ltw
+        if ltw > 0.05:
+            flag = True
+    return {"flag": flag, "type": "L-YAW" if flag else "L-NONE", "evidence": evidence}
 
 
 def read_lot(path):
