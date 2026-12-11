@@ -52,4 +52,5 @@ Cách rút box: Dùng `random.seed("N15")` cho phần ngẫu nhiên; ở Vòng 2
 
 ## 5. Thay đổi sau khóa (ghi giờ và lý do)
 
-- (Chưa có)
+- **thay đổi 16:08 ngày 11/12/2026 (P2):** ghi nhận ngưỡng sàng lọc thực tế của script T3 để phân biệt lỗi tự nhiên của model với nghi vấn lỗi cả lô. Với `L-Z`, dùng đồng thời độ lệch `REF_BASE > 0,25 m` và độ lệch mặt đất cục bộ `> 0,25 m` nếu có số đo mặt đất; thiếu số đo thì chỉ dùng `REF_BASE`. Với `L-SIZE`, yêu cầu `n ≥ 15` và trung vị ngoài Bảng 4.3 hoặc tỷ lệ đạt bảng `< 25%`; mức `85%` và sai khác kích thước liên lô `10%` ở kế hoạch ban đầu vẫn được dùng để đối chiếu số liệu, chưa tự chuyển thành kết luận lỗi. Với `L-XY`, dùng ngưỡng `> 0,25 m` thay cho `> 0,20 m` để giảm ảnh hưởng tâm điểm LiDAR lệch về mặt gần cảm biến. Chỉ dùng dấu hiệu `length < width` cho Car/Truck/Bus/Cyclist, không dùng cho Pedestrian gần vuông. Lý do: lo5 Pedestrian chỉ 20% đạt Bảng 4.3 nhưng có 10 box, chưa đủ bằng chứng co giãn toàn class; lo6 Car có độ lệch tâm tự nhiên 0,196 m trong khi Cyclist 0,032 m. Các khác biệt này cần review T4 để xác nhận; không coi cờ script là đáp án. Giữ nguyên các giả thuyết ban đầu và ngân sách 40 lượt.
+- **Bổ sung ở cùng mốc (P2):** lưu đầy đủ số đo từng class kể cả luật không bật cờ, tỷ lệ E2/E3/E6 ở `< 30 m` và `30–50 m`, cùng trung vị các lô còn lại để đối chiếu. Không mở thêm box và không thay đổi ngân sách.

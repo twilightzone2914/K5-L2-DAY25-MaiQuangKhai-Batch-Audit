@@ -272,17 +272,107 @@ def class_table(name, boxes):
     return rows
 
 
+
+def class_statistics(boxes, ctx, flags):
+    """Keep measurements even for unflagged rules and classes below the decision sample size."""
+    raised = {}
+    for _, frame, ident, _, code, _ in flags:
+        raised.setdefault((frame, ident), set()).add(code)
+
+    def rates(group):
+        return {code: round(sum(code in raised.get((b["frame"], b["box_id"]), ())
+                                for b in group) / len(group), 3) if group else None
+                for code in ("E2", "E3", "E6")}
+
+    result = {}
+    for cls, bounds in SIZES.items():
+        group = [b for b in boxes if b["label"] == cls]
+        if not group:
+            continue
+        near = [b for b in group if math.hypot(b["x"], b["y"]) < 30.0]
+        far = [b for b in group if math.hypot(b["x"], b["y"]) >= 30.0]
+        gaps, dxs, dys, counts = [], [], [], []
+        for b in group:
+            pts = ctx.points_in(b)
+            counts.append(len(pts))
+            if math.hypot(b["x"], b["y"]) >= 30.0:
+                continue
+            ground = ctx.ground_z(b)
+            if ground is not None:
+                gaps.append(base(b) - ground)
+            if len(pts) >= 20:
+                dxs.append(b["x"] - float(np.mean(pts[:, 0])))
+                dys.append(b["y"] - float(np.mean(pts[:, 1])))
+        dx, dy = _median_or_none(dxs), _median_or_none(dys)
+        pairs = opposite = 0
+        if cls == "Cyclist":
+            for b in group:
+                cars = [o for o in ctx.neighbors(b, 8.0) if o["label"] == "Car"]
+                if not cars:
+                    continue
+                car = min(cars, key=lambda o: math.hypot(o["x"] - b["x"], o["y"] - b["y"]))
+                diff = abs((b["yaw"] - car["yaw"] + math.pi) % math.tau - math.pi)
+                pairs += 1
+                opposite += math.degrees(diff) > 135.0
+        result[cls] = {
+            "n": len(group), "n_near": len(near), "n_far": len(far),
+            "median_lwh": [_median_or_none([b[k] for b in group]) for k in "lwh"],
+            "table_4_3_lwh": bounds,
+            "in_table_4_3_rate": round(sum(all(lo <= b[k] <= hi for k, (lo, hi)
+                                                  in zip("lwh", bounds)) for b in group) / len(group), 3),
+            "median_base": _median_or_none([base(b) for b in group]),
+            "reference_base": REF_BASE[cls],
+            "median_ground_gap": _median_or_none(gaps), "n_ground": len(gaps),
+            "median_points_in": _median_or_none(counts),
+            "median_dx_dy": [dx, dy], "n_xy": len(dxs),
+            "shift_xy": round(math.hypot(dx, dy), 3) if dx is not None else None,
+            "l_lt_w_rate": round(sum(b["l"] < b["w"] for b in group) / len(group), 3),
+            "cyclist_car_pairs_8m": pairs if cls == "Cyclist" else None,
+            "cyclist_opposite_pairs": opposite if cls == "Cyclist" else None,
+            "cyclist_opposite_yaw_rate": round(opposite / pairs, 3) if pairs else None,
+            "error_rates": rates(group), "error_rates_near": rates(near), "error_rates_far": rates(far),
+        }
+    return result
+
+
+def compare_other_lots(statistics_by_lot):
+    """Compare equal-weight lot medians of the same class; peers are not verified ground truth."""
+    comparisons = {}
+    for name, classes in statistics_by_lot.items():
+        comparisons[name] = {}
+        for cls, measured in classes.items():
+            peers = {other: values[cls] for other, values in statistics_by_lot.items()
+                     if other != name and cls in values and values[cls]["n"] >= 5}
+            reference = {}
+            for metric in ("median_base", "median_ground_gap", "shift_xy", "in_table_4_3_rate",
+                           "cyclist_opposite_yaw_rate"):
+                values = [v[metric] for v in peers.values() if v[metric] is not None]
+                reference[metric] = _median_or_none(values)
+            peer_lwh = [_median_or_none([v["median_lwh"][i] for v in peers.values()]) for i in range(3)]
+            reference["median_lwh"] = peer_lwh
+            comparisons[name][cls] = {
+                "peer_lots": list(peers), "peer_medians": reference,
+                "size_delta_percent": [round(100 * (value / ref - 1), 2) if ref else None
+                                       for value, ref in zip(measured["median_lwh"], peer_lwh)],
+            }
+    return comparisons
+
+
 def run(lots):
     box_rules = [(n, f) for n, f in globals().items() if n.startswith("rule_") and callable(f)]
     lot_rules = [(n, f) for n, f in globals().items() if n.startswith("batch_rule_") and callable(f)]
     report, flags, table = [], [], []
+    statistics_by_lot = {}
     for name, (lot_dir, path) in lots.items():
         boxes = read_lot(path)
         ctx = LotContext(lot_dir, boxes)
+        lot_flags = []
         for box in boxes:
             for rule_name, rule in box_rules:
-                flags.extend((name, box["frame"], box["box_id"], box["label"], code, rule_name)
-                             for code in rule(box, ctx))
+                lot_flags.extend((name, box["frame"], box["box_id"], box["label"], code, rule_name)
+                                 for code in rule(box, ctx))
+        flags.extend(lot_flags)
+        statistics_by_lot[name] = class_statistics(boxes, ctx, lot_flags)
         entries = []
         for rule_name, rule in lot_rules:
             result = rule(boxes, ctx)
@@ -293,6 +383,12 @@ def run(lots):
                                 "evidence": result.get("evidence", {}), "rule": rule_name})
         report.extend(entries or [{"lot": name, "flag": False, "type": "L-NONE", "evidence": {}}])
         table.extend(class_table(name, boxes))
+    comparisons = compare_other_lots(statistics_by_lot)
+    for name, stats in statistics_by_lot.items():
+        # Attach the complete measurements once per lot, preserving the existing alert entries.
+        entry = next(e for e in report if e["lot"] == name)
+        entry["evidence"]["class_statistics"] = stats
+        entry["evidence"]["comparison_other_lots"] = comparisons[name]
     return report, flags, table
 
 
