@@ -1,0 +1,85 @@
+{
+  "group": "N15",
+  "lots": {
+    "lo1": {
+      "flag": true,
+      "type": "L-XY",
+      "scope": "Car, Cyclist",
+      "fix": {
+        "drop": ["s03f49:p3", "s01f59:p39"]
+      },
+      "evidence": "Car shift_xy=0.293m, Cyclist shift_xy=0.308m (lo3/lo4/lo5 <0.07m); Vong 3 s01f59:p15 va s03f49:p6 van khong om tron xe va khong cham dat; chua dich lai ca lo",
+      "verdict": "Rework",
+      "root_cause": "quy trình",
+      "opened": 5,
+      "final_file": "lo1_fixed.json"
+    },
+    "lo2": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {},
+      "evidence": "Car shift_xy=0.481m nhung Cyclist chi 0.059m; soi 3 Car o Vong 2 thay box khop xe, lech moi xe mot huong; QC 11 box khong co E7",
+      "verdict": "Release",
+      "root_cause": "model",
+      "opened": 5,
+      "final_file": "lo2_fixed.json"
+    },
+    "lo3": {
+      "flag": true,
+      "type": "L-YAW",
+      "scope": "Cyclist",
+      "fix": {
+        "dyaw": 3.141593,
+        "drop": ["s01f33:p23"]
+      },
+      "evidence": "Cyclist nguoc huong 180 deg so voi Car trong 8m giam tu 41.2% (7/17) xuong 17.6% (3/17) sau khi xoay dyaw=pi; Vong 3 mo 2 box dung huong; QC 11 box khong co E1",
+      "verdict": "Release",
+      "root_cause": "quy trình",
+      "opened": 5,
+      "final_file": "lo3_fixed.json"
+    },
+    "lo4": {
+      "flag": true,
+      "type": "L-SIZE",
+      "scope": "Car",
+      "fix": {
+        "scale_l": 1.1765,
+        "scale_w": 1.1765,
+        "scale_h": 1.1765,
+        "keep_base": true,
+        "drop": ["s03f52:p6"]
+      },
+      "evidence": "Car tu 3.54x1.49x1.27m (0% Bang 4.3) len 4.16x1.75x1.50m (64% Bang 4.3) sau scale 1.1765; Vong 3 mo 2 box vua xe; QC 9 box khong co loi kich thuoc lap",
+      "verdict": "Release",
+      "root_cause": "quy trình",
+      "opened": 5,
+      "final_file": "lo4_fixed.json"
+    },
+    "lo5": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {},
+      "evidence": "Car median_base=-1.62m (chuan -1.74m), kich thuoc 4.12x1.74x1.50m, khong co co loi ca lo; chi co loi le PointPillars (E6, E3, E4)",
+      "verdict": "Release",
+      "root_cause": "model",
+      "opened": 7,
+      "final_file": ""
+    },
+    "lo6": {
+      "flag": true,
+      "type": "L-Z",
+      "scope": "all",
+      "fix": {
+        "dz": -0.5,
+        "drop": ["s05f41:p22", "s01f56:p6"]
+      },
+      "evidence": "Car median_base tu -1.23m (ground_gap +0.527m) ve -1.73m (ground_gap +0.018m) sau dz=-0.5; Vong 3 P2 xac minh 2 Car cham dat; QC 10 box khong co E1/E2 lap",
+      "verdict": "Release",
+      "root_cause": "quy trình",
+      "opened": 5,
+      "final_file": "lo6_fixed.json"
+    }
+  }
+}
