@@ -49,13 +49,13 @@ lo5,s02f33,p11,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123
 lo5,s02f33,p14,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P4,E1,nang,"box quay ngược đầu, xe xa nên chưa chắc lắm"
 lo5,s04f58,p12,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P4,E6,nang,"chỉ có 1 điểm, trên cam01 chỗ đó trống"
 lo5,s05f19,p14,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P4,E6,nang,"bụi cây mép đường, điểm chỉ cao tầm 0.9m"
-lo6,s01f43,p9,Car,dd42d6cbf9404454c4df87e68042d35677492a2186dea3b98d2d32363a7dea4e,,,,
-lo6,s01f43,p22,Cyclist,dd42d6cbf9404454c4df87e68042d35677492a2186dea3b98d2d32363a7dea4e,,,,
-lo6,s01f43,p31,Cyclist,dd42d6cbf9404454c4df87e68042d35677492a2186dea3b98d2d32363a7dea4e,,,,
-lo6,s01f43,p34,Car,dd42d6cbf9404454c4df87e68042d35677492a2186dea3b98d2d32363a7dea4e,,,,
-lo6,s01f56,p7,Cyclist,dd42d6cbf9404454c4df87e68042d35677492a2186dea3b98d2d32363a7dea4e,,,,
-lo6,s01f56,p9,Cyclist,dd42d6cbf9404454c4df87e68042d35677492a2186dea3b98d2d32363a7dea4e,,,,
-lo6,s03f57,p21,Car,dd42d6cbf9404454c4df87e68042d35677492a2186dea3b98d2d32363a7dea4e,,,,
-lo6,s04f47,p16,Car,dd42d6cbf9404454c4df87e68042d35677492a2186dea3b98d2d32363a7dea4e,,,,
-lo6,s05f41,p4,Cyclist,dd42d6cbf9404454c4df87e68042d35677492a2186dea3b98d2d32363a7dea4e,,,,
-lo6,s05f41,p8,Car,dd42d6cbf9404454c4df87e68042d35677492a2186dea3b98d2d32363a7dea4e,,,,
+lo6,s01f43,p9,Car,dd42d6cbf9404454c4df87e68042d35677492a2186dea3b98d2d32363a7dea4e,P1,E6,nang,Box ma: khong co vat trong LiDAR va anh camera
+lo6,s01f43,p22,Cyclist,dd42d6cbf9404454c4df87e68042d35677492a2186dea3b98d2d32363a7dea4e,P1,OK,,Cuboid dung (pp_id=12)
+lo6,s01f43,p31,Cyclist,dd42d6cbf9404454c4df87e68042d35677492a2186dea3b98d2d32363a7dea4e,P1,E6,nang,"Box ma ve vao cay ven duong, khong phai Cyclist"
+lo6,s01f43,p34,Car,dd42d6cbf9404454c4df87e68042d35677492a2186dea3b98d2d32363a7dea4e,P1,OK,,Cuboid dung
+lo6,s01f56,p7,Cyclist,dd42d6cbf9404454c4df87e68042d35677492a2186dea3b98d2d32363a7dea4e,P1,E6,nang,Box ma: khong chung minh duoc vat the tren anh
+lo6,s01f56,p9,Cyclist,dd42d6cbf9404454c4df87e68042d35677492a2186dea3b98d2d32363a7dea4e,P1,E6,nang,"Box ma ve vao cay ven duong, khong phai Cyclist"
+lo6,s03f57,p21,Car,dd42d6cbf9404454c4df87e68042d35677492a2186dea3b98d2d32363a7dea4e,P1,E6,chinh,Khong chung minh duoc vat the tren anh camera
+lo6,s04f47,p16,Car,dd42d6cbf9404454c4df87e68042d35677492a2186dea3b98d2d32363a7dea4e,P1,E6,nang,Box ma: khong co vat trong LiDAR va anh camera
+lo6,s05f41,p4,Cyclist,dd42d6cbf9404454c4df87e68042d35677492a2186dea3b98d2d32363a7dea4e,P1,E6,nang,"Box ma ve vao cay ven duong, khong phai Cyclist"
+lo6,s05f41,p8,Car,dd42d6cbf9404454c4df87e68042d35677492a2186dea3b98d2d32363a7dea4e,P1,E3,nhe,"Cuboid dung co ban, can bo chat kich thuoc hon"
