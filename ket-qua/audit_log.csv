@@ -8,3 +8,5 @@ lo3,s01f33,p23,Cyclist,2,P3,Y,E6,chinh,box,Y,"Camera xac nhan box ma (pp_id=802)
 lo4,s03f52,p31,Car,2,P3,Y,E3,nang,lot,Y,"Top/Side xac nhan Car (pp_id=638, 3.73x1.63x1.23m) bi bop nho lot trong cum diem; sua ca lo Car scale=1.1765 keep_base"
 lo4,s04f27,p7,Car,2,P3,Y,E3,nang,lot,Y,"Top/Side xac nhan Car (pp_id=405, 3.92x1.57x1.23m) bi bop nho lot trong cum diem; sua ca lo Car scale=1.1765 keep_base"
 lo4,s03f52,p6,Cyclist,2,P3,Y,E6,chinh,box,Y,"Camera/Side xac nhan box ma (pp_id=432) ve trong tan cay cao (gay canh bao nham L-Z tren Cyclist); da xoa box ma"
+lo5,s04f13,p17,Car,3,P1,Y,E3,chinh,box,N,"Top/Side/Front: label Car dung nhung box bo sai kich thuoc, khong bao tron vat (loi le)"
+lo5,s01f18,p13,Cyclist,3,P1,Y,E6,nang,box,N,"Camera/Top la cay ven duong (khong phai Cyclist), box ma loi le"
