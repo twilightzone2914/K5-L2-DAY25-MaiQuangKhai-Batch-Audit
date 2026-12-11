@@ -1,12 +1,22 @@
 lot,frame,box_id,class,pass,reviewer,opened,code,level,scope,fixed,note
-lo6,s03f57,p16,Car,2,P1,Y,E2,chinh,lot,Y,"Side/Front xac nhan day box lo lung ~0.5m tren mat duong; sua ca lo dz=-0.5"
-lo6,s05f41,p22,Cyclist,2,P1,Y,E6,nang,box,Y,"Camera/Top la cay ven duong (khong phai Cyclist); da xoa box ma (canh bao nham L-YAW)"
-lo6,s01f56,p6,Cyclist,2,P1,Y,E6,nang,box,Y,"Camera/Top la cay ven duong (khong phai Cyclist); da xoa box ma (canh bao nham L-YAW)"
-lo3,s01f33,p9,Cyclist,2,P3,Y,E1,nang,lot,Y,"Camera xac nhan Cyclist (pp_id=861) bi nguoc huong 180 do; sua ca lo Cyclist dyaw=3.141593"
+lo6,s03f57,p16,Car,2,P1,Y,E2,chinh,lot,Y,Side/Front xac nhan day box lo lung ~0.5m tren mat duong; sua ca lo dz=-0.5
+lo6,s05f41,p22,Cyclist,2,P1,Y,E6,nang,box,Y,Camera/Top la cay ven duong (khong phai Cyclist); da xoa box ma (canh bao nham L-YAW)
+lo6,s01f56,p6,Cyclist,2,P1,Y,E6,nang,box,Y,Camera/Top la cay ven duong (khong phai Cyclist); da xoa box ma (canh bao nham L-YAW)
+lo3,s01f33,p9,Cyclist,2,P3,Y,E1,nang,lot,Y,Camera xac nhan Cyclist (pp_id=861) bi nguoc huong 180 do; sua ca lo Cyclist dyaw=3.141593
 lo3,s03f14,p17,Cyclist,2,P3,Y,E1,nang,lot,Y,"Camera xac nhan Cyclist (pp_id=101, dyaw=-177.1 do vs Car) bi nguoc huong 180 do; sua ca lo Cyclist dyaw=3.141593"
-lo3,s01f33,p23,Cyclist,2,P3,Y,E6,chinh,box,Y,"Camera xac nhan box ma (pp_id=802) khong co nguoi; da xoa box ma"
+lo3,s01f33,p23,Cyclist,2,P3,Y,E6,chinh,box,Y,Camera xac nhan box ma (pp_id=802) khong co nguoi; da xoa box ma
 lo4,s03f52,p31,Car,2,P3,Y,E3,nang,lot,Y,"Top/Side xac nhan Car (pp_id=638, 3.73x1.63x1.23m) bi bop nho lot trong cum diem; sua ca lo Car scale=1.1765 keep_base"
 lo4,s04f27,p7,Car,2,P3,Y,E3,nang,lot,Y,"Top/Side xac nhan Car (pp_id=405, 3.92x1.57x1.23m) bi bop nho lot trong cum diem; sua ca lo Car scale=1.1765 keep_base"
-lo4,s03f52,p6,Cyclist,2,P3,Y,E6,chinh,box,Y,"Camera/Side xac nhan box ma (pp_id=432) ve trong tan cay cao (gay canh bao nham L-Z tren Cyclist); da xoa box ma"
+lo4,s03f52,p6,Cyclist,2,P3,Y,E6,chinh,box,Y,Camera/Side xac nhan box ma (pp_id=432) ve trong tan cay cao (gay canh bao nham L-Z tren Cyclist); da xoa box ma
 lo5,s04f13,p17,Car,3,P1,Y,E3,chinh,box,N,"Top/Side/Front: label Car dung nhung box bo sai kich thuoc, khong bao tron vat (loi le)"
 lo5,s01f18,p13,Cyclist,3,P1,Y,E6,nang,box,N,"Camera/Top la cay ven duong (khong phai Cyclist), box ma loi le"
+lo3,,,Cyclist,1,P2,N,,,lot,N,"Doc batch_report: L-YAW 7/17 cap=41.2%; doi chieu ban P3 xoay Cyclist pi va xoa 1 box; day la doc bao cao, khong mo box"
+lo4,,,Car,1,P2,N,,,lot,N,"Doc batch_report: median 3.540x1.486x1.274m, 0% Bang 4.3; doi chieu P3 scale=1.1765 keep_base; khong mo box"
+lo1,s03f49,p3,Cyclist,2,P2,Y,E6,chinh,box,Y,"Task86/job161 ID111; pp_id=231; CVAT Top/Side/Front la cum diem cay, camera08/09 khong thay nguoi/xe tai hinh chieu; box ma; xoa rieng, khong xoay ca Cyclist. ID p3 theo prelabel goc"
+lo1,s01f59,p39,Cyclist,2,P2,Y,E6,chinh,box,Y,Task86/job161 ID76; pp_id=523; CVAT Side/Front cum diem doc khong phai xe dap; camera09 vi tri hinh chieu khong co nguoi/xe; camera05 bi che boi Car nen khong dung rieng view nay ket luan; xoa box ma. p39 theo prelabel goc
+lo1,s04f15,p1,Car,2,P2,Y,OK,,box,N,"Task86/job161 ID153 truoc xoa; pp_id=64; Top/Side/Front va camera07/08 khop xe sedan trang; ground_gap=0.143m; vector tam diem (+0.772,-0.658)m khong du de dich ca lo; giu nguyen"
+lo2,s03f33,p4,Car,2,P2,Y,OK,,box,N,"Task87/job162 ID81; khong co pp_id; nhan bang frame+p4+tam(2.201,-4.034,-0.868). CVAT Top/Side/Front va camera07/08 bao xe SUV trang; gap=0.110m; dx=+0.461 dy=-0.378 la tam diem mat xe, chua xac nhan loi dich ca lo; giu"
+lo2,s01f44,p20,Car,2,P2,Y,OK,,box,N,"Task87/job162 ID44; khong co pp_id; tam(2.617,5.905,-0.990). Top/Side/Front va camera06 bao xe sedan xanh; gap=0.141m; dx=+0.571 dy=+0.455, khac huong y voi mau s03f33; chua du can cu ap vector dich chung; giu"
+lo2,s05f28,p8,Car,2,P2,Y,OK,,box,N,"Task87/job162 ID119; khong co pp_id; tam(5.178,-3.142,-0.977). Top/Side/Front va camera01/07 khop xe sedan xam; gap=0.097m; dx=+0.933 dy=-0.205; centroid lech ve cac mat gan LiDAR, chua chung minh E7 ca lo; giu"
+lo6,s04f47,p8,Car,3,P2,Y,OK,,box,Y,"Xac minh lo6_fixed.json tren task89/job164 ID152, pp_id=558; khac box P1 da mo. Side/Front day box gan mat duong, camera07 khop SUV trang; ground_gap +0.603m -> +0.103m sau dz=-0.5; khong sua them"
+lo6,s05f41,p7,Car,3,P2,Y,OK,,box,Y,"Xac minh lo6_fixed.json tren task89/job164 ID171, pp_id=500; khac box P1 da mo. Side/Front day box gan mat duong, camera07/08 khop sedan trang; ground_gap +0.567m -> +0.067m sau dz=-0.5; khong sua them"
