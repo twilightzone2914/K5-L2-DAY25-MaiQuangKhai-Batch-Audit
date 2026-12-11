@@ -1,4 +1,45 @@
 lot,frame,box_id,class,lot_sha256,reviewer,code,level,note
+lo1,s01f29,p5,Car,3d356490b1d43255ee4318b999aadd3018a918d7b93dbd22183a5c4fd2b98ebe,P2,E6,chinh,"Camera chiếu box vào bụi/cây, không thấy xe; 0 điểm LiDAR trong box, đáy cao khoảng 0.67 m."
+lo1,s01f59,p16,Cyclist,3d356490b1d43255ee4318b999aadd3018a918d7b93dbd22183a5c4fd2b98ebe,P2,OK,,
+lo1,s01f59,p37,Cyclist,3d356490b1d43255ee4318b999aadd3018a918d7b93dbd22183a5c4fd2b98ebe,P2,OK,,
+lo1,s03f21,p28,Car,3d356490b1d43255ee4318b999aadd3018a918d7b93dbd22183a5c4fd2b98ebe,P2,E3,nhe,"Car khớp vật thể; dài 3.669 m, thấp hơn Bảng 4.3 (3.8 m)."
+lo1,s03f49,p31,Car,3d356490b1d43255ee4318b999aadd3018a918d7b93dbd22183a5c4fd2b98ebe,P2,OK,,
+lo1,s04f15,p24,Car,3d356490b1d43255ee4318b999aadd3018a918d7b93dbd22183a5c4fd2b98ebe,P2,OK,,
+lo1,s05f39,p16,Cyclist,3d356490b1d43255ee4318b999aadd3018a918d7b93dbd22183a5c4fd2b98ebe,P2,OK,,
+lo1,s05f39,p21,Car,3d356490b1d43255ee4318b999aadd3018a918d7b93dbd22183a5c4fd2b98ebe,P2,E3,nhe,"Car khớp vật thể; dài 3.669 m, thấp hơn Bảng 4.3 (3.8 m)."
+lo1,s05f39,p26,Car,3d356490b1d43255ee4318b999aadd3018a918d7b93dbd22183a5c4fd2b98ebe,P2,E3,nhe,"Car khớp vật thể; rộng 1.612 m, thấp hơn Bảng 4.3 (1.7 m)."
+lo1,s05f39,p33,Car,3d356490b1d43255ee4318b999aadd3018a918d7b93dbd22183a5c4fd2b98ebe,P2,E2,chinh,Box chiếu lên xe nhưng đáy cao hơn mặt đường cục bộ khoảng 0.97 m; có 164 điểm LiDAR trong box.
+lo2,s01f05,p6,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P2,OK,,
+lo2,s01f44,p3,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P2,OK,,
+lo2,s01f44,p6,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P2,E3,chinh,Cyclist: cao 0.923 m ngoài Bảng 4.3; đáy còn cao khoảng 0.61 m so với mặt đường.
+lo2,s01f44,p15,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P2,E3,nhe,"Cyclist: cao 1.338 m, thấp hơn Bảng 4.3 (1.4 m)."
+lo2,s01f44,p26,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P2,E3,chinh,"Cyclist: dài 0.843 m, thấp hơn nhiều so với Bảng 4.3 (1.6 m)."
+lo2,s01f44,p34,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P2,E3,chinh,"Cyclist: dài 1.001 m và cao 1.153 m, đều ngoài Bảng 4.3."
+lo2,s02f22,p2,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P2,E2,nhe,"Car khớp vật thể; đáy cao hơn mặt đường cục bộ khoảng 0.301 m, sát ngưỡng 0.3 m."
+lo2,s02f22,p8,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P2,E3,nhe,"Car khớp vật thể; cao 1.359 m, thấp hơn Bảng 4.3 (1.4 m)."
+lo2,s04f12,p13,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P2,OK,,
+lo2,s04f12,p19,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P2,E3,nhe,"Car khớp vật thể; rộng 2.368 m, vượt Bảng 4.3 (2.1 m)."
+lo2,s05f28,p23,Pedestrian,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P2,E2,nhe,Pedestrian thấy được nhưng LiDAR thưa (3 điểm); đáy cao hơn mặt đất ước tính khoảng 0.45 m.
+lo3,s01f33,p11,Car,045aec1e392eeb53c367e2178737e61adfb71bb3e0357ac5b8ddd1dd1c3d7608,,,,
+lo3,s03f14,p3,Car,045aec1e392eeb53c367e2178737e61adfb71bb3e0357ac5b8ddd1dd1c3d7608,,,,
+lo3,s03f45,p18,Car,045aec1e392eeb53c367e2178737e61adfb71bb3e0357ac5b8ddd1dd1c3d7608,,,,
+lo3,s03f45,p34,Cyclist,045aec1e392eeb53c367e2178737e61adfb71bb3e0357ac5b8ddd1dd1c3d7608,,,,
+lo3,s03f45,p38,Cyclist,045aec1e392eeb53c367e2178737e61adfb71bb3e0357ac5b8ddd1dd1c3d7608,,,,
+lo3,s04f59,p18,Car,045aec1e392eeb53c367e2178737e61adfb71bb3e0357ac5b8ddd1dd1c3d7608,,,,
+lo3,s05f12,p17,Cyclist,045aec1e392eeb53c367e2178737e61adfb71bb3e0357ac5b8ddd1dd1c3d7608,,,,
+lo3,s05f24,p23,Car,045aec1e392eeb53c367e2178737e61adfb71bb3e0357ac5b8ddd1dd1c3d7608,,,,
+lo3,s05f24,p25,Cyclist,045aec1e392eeb53c367e2178737e61adfb71bb3e0357ac5b8ddd1dd1c3d7608,,,,
+lo3,s05f24,p27,Car,045aec1e392eeb53c367e2178737e61adfb71bb3e0357ac5b8ddd1dd1c3d7608,,,,
+lo3,s05f24,p33,Car,045aec1e392eeb53c367e2178737e61adfb71bb3e0357ac5b8ddd1dd1c3d7608,,,,
+lo4,s02f06,p28,Cyclist,e177939ead87a54876f59023b0d4a7ec1a724e08221a41e8aca9450340c5ba89,,,,
+lo4,s02f27,p7,Car,e177939ead87a54876f59023b0d4a7ec1a724e08221a41e8aca9450340c5ba89,,,,
+lo4,s02f27,p16,Cyclist,e177939ead87a54876f59023b0d4a7ec1a724e08221a41e8aca9450340c5ba89,,,,
+lo4,s03f52,p1,Car,e177939ead87a54876f59023b0d4a7ec1a724e08221a41e8aca9450340c5ba89,,,,
+lo4,s03f52,p2,Car,e177939ead87a54876f59023b0d4a7ec1a724e08221a41e8aca9450340c5ba89,,,,
+lo4,s03f52,p18,Car,e177939ead87a54876f59023b0d4a7ec1a724e08221a41e8aca9450340c5ba89,,,,
+lo4,s04f07,p5,Car,e177939ead87a54876f59023b0d4a7ec1a724e08221a41e8aca9450340c5ba89,,,,
+lo4,s04f27,p8,Car,e177939ead87a54876f59023b0d4a7ec1a724e08221a41e8aca9450340c5ba89,,,,
+lo4,s05f09,p20,Car,e177939ead87a54876f59023b0d4a7ec1a724e08221a41e8aca9450340c5ba89,,,,
 lo1,s01f29,p5,Car,3d356490b1d43255ee4318b999aadd3018a918d7b93dbd22183a5c4fd2b98ebe,,,,
 lo1,s01f59,p16,Cyclist,3d356490b1d43255ee4318b999aadd3018a918d7b93dbd22183a5c4fd2b98ebe,,,,
 lo1,s01f59,p37,Cyclist,3d356490b1d43255ee4318b999aadd3018a918d7b93dbd22183a5c4fd2b98ebe,,,,
