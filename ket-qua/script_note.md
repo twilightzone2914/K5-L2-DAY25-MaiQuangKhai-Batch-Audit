@@ -51,3 +51,60 @@ python src/batch_checks.py data --fixed ket-qua --out ket-qua/batch_report_sau_s
 ## Bàn giao T3
 
 Các tệp P2 chuẩn bị: `src/batch_checks.py`, `ket-qua/batch_report.json`, `ket-qua/flags.csv`, `ket-qua/script_note.md`; lịch sử ngưỡng nằm trong `ket-qua/audit_plan.md`. Số liệu T1 đã được cập nhật ở `ket-qua/prelabel_report.md`. Đã chạy `python -X utf8 -m labkit --checkpoint script`: đạt cấu trúc hồ sơ mốc script; `check_setup.py --data data --counts` cũng đạt. Đã đối chiếu ID box và mẫu số tỷ lệ E2/E3/E6 theo class/vùng với flags.csv; đủ 6 lô, 1.060 box và 516 cảnh báo. Nếu terminal Windows báo UnicodeEncodeError khi in tiếng Việt, dùng `python -X utf8` cho lệnh tương ứng. Chưa có kết luận QC hoặc xác minh T4 thay cho người review.
+
+## Kết quả T4 của P2 · review trên CVAT và camera gốc
+
+Phân công theo TEAM.md: vòng 1 đọc lo3/lo4; vòng 2 review/sửa lo1/lo2; vòng 3 xác minh lo6. Đã ghi 2 dòng chỉ đọc báo cáo (`opened=N`) và 8 lượt mở có chủ đích (`opened=Y`, lo1: 3, lo2: 3, lo6: 2) vào `audit_log.csv`. Tổng nhóm hiện 19/40 lượt, còn 21. Đây là review T4, chưa phải lượt QC T6.
+
+### lo1 · task 86 / job 161
+
+- Mẫu `s03f49:p3` (pp_id=231, UI ID111) và `s01f59:p39` (pp_id=523, UI ID76) là hai box ma Cyclist: đã xem Top/Side/Front trên CVAT và đối chiếu camera08/09 cho mẫu đầu, camera09 cho mẫu sau. Vị trí chiếu nằm trong vùng cây, không thấy người/xe tương ứng. Riêng camera05 ở mẫu sau bị Car che nên không dùng một mình để kết luận. Hai box nhiều điểm vẫn là vật nền; quy tắc E6 ít điểm bỏ sót cả hai.
+- Mẫu `s04f15:p1` (pp_id=64, UI ID153 trước khi xóa) khớp sedan trắng ở camera07/08 và các view CVAT; ground gap +0,143 m. Tâm điểm lệch [+0,772; -0,658] m nhưng box vẫn bao xe, chưa đủ bằng chứng để dịch cả lô theo vector này.
+- Đã sao lưu annotation gốc vào `local/t4_P2_lo1_before_annotations.json`, xóa riêng hai shape 36107/36072 qua CVAT SDK và xuất job bằng `quality_3d.py fetch-job` thành `local/lo1_manual_T4_P2.csv` + `ket-qua/lo1_fixed.json`. 220 → 218 box; trong 50 m: 219 → 217; Cyclist 69 → 67. Đọc lại CVAT xác nhận chỉ hai box này bị xóa, mọi hình học box còn lại giữ nguyên.
+- L-YAW giảm từ 9/35 = 25,7% xuống 7/33 = 21,2%, hết cờ sau khi xóa hai box ma; không xoay cả class. **L-Z và L-XY vẫn còn**. Cyclist median ground gap vẫn +0,444 m, E2 49,3%: chưa kiểm thêm Cyclist thật để loại trừ lệch cao độ cả class. Không kết luận lo1 đã sạch hoặc tất cả cờ còn lại là nhầm. P3 còn phần xác minh ít nhất 2 box khác của lo1 theo vòng 3.
+
+### lo2 · task 87 / job 162
+
+Đã xem Top/Side/Front và camera đúng ba mẫu:
+
+| Frame:box_id gốc | UI ID | Tâm box (m) | Camera xác nhận | Vector box - tâm điểm (m) | Ground gap (m) |
+|---|---:|---|---|---|---:|
+| s03f33:p4 | 81 | (2,201; -4,034; -0,868) | cam07/08, SUV trắng | (+0,461; -0,378) | +0,110 |
+| s01f44:p20 | 44 | (2,617; 5,905; -0,990) | cam06, sedan xanh | (+0,571; +0,455) | +0,141 |
+| s05f28:p8 | 119 | (5,178; -3,142; -0,977) | cam01/07, sedan xám | (+0,933; -0,205) | +0,097 |
+
+Task lo2 không có pp_id nên dùng frame, thứ tự pN trong JSON gốc, UI ID và tọa độ để nhận diện. Cụm điểm chủ yếu nằm trên các mặt gần LiDAR; các box vẫn bao được xe trên ảnh. Ba mẫu chưa chứng minh được một vector dịch chung áp cho mọi class; không lấy median centroid làm tham số sửa. **Giữ nguyên lo2, chưa xác nhận L-XY là lỗi cả lô hay cảnh báo nhầm hoàn toàn**; cần đưa cờ này vào quyết định/QC. Theo yêu cầu, đã xuất `lo2_fixed.json` với 145 box giữ nguyên; nội dung tệp khớp từng byte với prelabel gốc. Dòng `keep` trong fix_log ghi quyết định này, không tính là đã sửa lỗi L-XY. Đọc lại SDK xác nhận 145 cuboid khớp prelabel gốc.
+
+### lo6 · xác minh bản P1 đã sửa
+
+Máy P2 không có task gốc lo6 của P1. Theo đoạn xem bản đã sửa ở T4 trong `ngay-25/lab-25.md`, đã tạo riêng task `D25-N15-lo6-fixed-P2-review` (task 89 / job 164) từ `data/lo6/cvat.zip` và đẩy đúng 190 box của `ket-qua/lo6_fixed.json`. Đây là task xem bản fixed, không thay task gốc trên máy P1. Đọc lại SDK xác nhận hình học task review khớp toàn bộ JSON fixed.
+
+Hai mẫu khác các box P1 đã mở, đã xem Side/Front/Top và ảnh camera:
+
+| Frame:box_id trong fixed | pp_id | UI ID | Camera | Ground gap gốc → fixed |
+|---|---:|---:|---|---|
+| s04f47:p8 | 558 | 152 | cam07, SUV trắng | +0,603 → +0,103 m |
+| s05f41:p7 | 500 | 171 | cam07/08, sedan trắng | +0,567 → +0,067 m |
+
+Đáy hai box đã gần mặt đường và khớp xe thật; xác nhận phép dz=-0,5 m của P1 có hiệu quả trên hai mẫu này. Đã cập nhật cột `rechecked` của dòng sửa lo6 trong `fix_log.csv`; không thay tham số hoặc dữ liệu lo6. **Giới hạn:** hai mẫu đều là Car; chưa xác nhận mọi class hoặc mọi box. Sau sửa median ground gap Car +0,027 m, nhưng Cyclist vẫn +0,318 m và L-YAW còn 32,0%; không được ghi lo6 hết mọi lỗi. Cờ yaw còn lại chưa được xác nhận/bác bỏ bằng hai mẫu Cyclist thật.
+
+### Báo cáo sau sửa và bàn giao
+
+```powershell
+python src/batch_checks.py data --fixed ket-qua --out ket-qua/batch_report_sau_sua.json
+python scripts/audit_report.py ket-qua/audit_log.csv
+python -m labkit --checkpoint audit
+```
+
+Bản báo cáo này dùng fixed của lo1/lo2/lo3/lo4/lo6 và prelabel gốc lo5; lo2_fixed là bản giữ nguyên, nên các chỉ số lo2 không đổi. Tổng cảnh báo box giảm 516 → 401; đây là số cảnh báo script, không phải số lỗi thật hoặc công sửa so với nhãn chuẩn. Các cờ còn lại:
+
+| Lô | Cờ sau sửa | Cần bàn giao |
+|---|---|---|
+| lo1 | L-Z, L-XY | Chưa đủ bằng chứng bỏ qua các cờ này; P3 xác minh box khác sau sửa, P1 chốt chẩn đoán. |
+| lo2 | L-XY | Giữ nguyên; bằng chứng ba Car chưa xác nhận dịch cả lô, đưa vào QC/quyết định. |
+| lo3 | L-NONE | P4 vẫn cần xác minh hình ảnh theo phân công; hết cờ không thay việc review. |
+| lo4 | L-Z | L-SIZE đã hết, nhưng Cyclist ground gap còn +0,374 m; P4/P1 đối chiếu tiếp. |
+| lo5 | L-NONE | Giữ nguyên; lỗi lẻ P1 đã ghi vẫn cần đưa vào phiếu lỗi/QC. |
+| lo6 | L-YAW | Đã xác minh dz trên 2 Car; yaw 32,0% và Cyclist ground gap cần được lưu ý khi quyết định. |
+
+Ảnh chiếu đúng các mẫu nằm trong `local/t4_P2_*.png`, tạo bằng hàm preview `vf_qa.py` có sẵn ở repo Day14 với `calib.json` của từng sequence và chính box của bản được review. Ảnh này hỗ trợ đối chiếu camera, không thay nhãn chuẩn và không tự xác nhận vật bị che. `local/` được Git bỏ qua; phần nộp là nhật ký, JSON fixed, báo cáo và ghi chú theo SUBMISSION.md. Các ID pN có thể đổi sau xóa; dùng pp_id để tìm lại lo1/lo6, riêng lo2 dùng frame + tọa độ và thứ tự gốc.
