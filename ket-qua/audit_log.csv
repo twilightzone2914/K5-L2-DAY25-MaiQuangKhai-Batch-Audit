@@ -1,0 +1,4 @@
+lot,frame,box_id,class,pass,reviewer,opened,code,level,scope,fixed,note
+lo6,s03f57,p16,Car,2,P1,Y,E2,chinh,lot,Y,"Side/Front xac nhan day box lo lung ~0.5m tren mat duong; sua ca lo dz=-0.5"
+lo6,s05f41,p22,Cyclist,2,P1,Y,E6,nang,box,Y,"Camera/Top la cay ven duong (khong phai Cyclist); da xoa box ma (canh bao nham L-YAW)"
+lo6,s01f56,p6,Cyclist,2,P1,Y,E6,nang,box,Y,"Camera/Top la cay ven duong (khong phai Cyclist); da xoa box ma (canh bao nham L-YAW)"
